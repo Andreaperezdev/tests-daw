@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tests DAW de Andrea — Portfolio</title>
+<style>
+  /* ===== Diseño: limpio, responsive y pensado para estudiar ===== */
+  :root{
+    --bg:#eef2fb; --card:#ffffff; --text:#172033; --muted:#5b6b82;
+    --primary:#3157d5; --primary-dark:#24449f; --accent:#0ea5a4; --border:#dbe2ef;
+    --ok:#137a3f; --ok-bg:#e7f6ec; --bad:#b42318; --bad-bg:#fdecea;
+    --warn-bg:#fff4d6; --warn-text:#7a5a00; --radius:16px;
+    --shadow:0 10px 30px rgba(23,32,51,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.5;
+    background:
+      radial-gradient(600px 320px at 8% -60px, rgba(14,165,164,.22), transparent 65%),
+      radial-gradient(700px 360px at 96% -80px, rgba(49,87,213,.25), transparent 65%),
+      var(--bg)}
+  .wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+  header{margin:14px 0 18px;padding:26px 24px;border-radius:22px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(120deg,#24449f 0%,#3157d5 48%,#0ea5a4 115%);
+    box-shadow:0 18px 38px rgba(36,68,159,.30)}
+  header::after{content:"";position:absolute;right:-46px;top:-46px;width:190px;height:190px;border-radius:50%;
+    background:rgba(255,255,255,.14);box-shadow:-58px 74px 0 -28px rgba(255,255,255,.16)}
+  .badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .subjects{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+  .subjects span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.30);font-size:.88rem;font-weight:600}
+  h1{font-size:clamp(1.7rem,4.5vw,2.5rem);margin:10px 0 6px;letter-spacing:-.02em;position:relative;z-index:1}
+  h2{font-size:1.15rem;margin:0 0 12px}
+  .subtitle{color:rgba(255,255,255,.88);margin:0;max-width:560px;position:relative;z-index:1}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  label{font-weight:650;display:block;margin-bottom:6px}
+  select,textarea,input[type="file"]{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font:inherit}
+  textarea{min-height:170px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88rem}
+  .hint,.muted{color:var(--muted);font-size:.92rem}
+  .segmented{display:flex;flex-wrap:wrap;gap:8px}
+  .segmented button,.btn{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:999px;padding:10px 16px;font:inherit;font-weight:650;cursor:pointer}
+  .segmented button{transition:transform .12s ease,background .12s ease}
+  .segmented button:hover{transform:translateY(-1px);border-color:var(--primary)}
+  .segmented button[aria-pressed="true"]{background:linear-gradient(120deg,var(--primary),var(--accent));border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(49,87,213,.28)}
+  .btn{transition:transform .12s ease,box-shadow .12s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(120deg,var(--primary),var(--accent));border-color:transparent;color:#fff;box-shadow:0 10px 22px rgba(49,87,213,.30);padding:12px 22px}
+  .btn.primary:hover{background:var(--primary-dark)}
+  .btn.danger{color:var(--bad)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+  .stat{border:1px solid var(--border);border-radius:14px;padding:14px;background:linear-gradient(180deg,#fbfcff,#f2f6ff);position:relative;overflow:hidden}
+  .stat::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,var(--primary),var(--accent))}
+  .stat strong{color:var(--primary-dark)}
+  .stat strong{display:block;font-size:1.35rem}
+  .stat span{color:var(--muted);font-size:.85rem}
+  .notice{border-radius:12px;padding:12px 14px;margin-top:14px;background:var(--warn-bg);color:var(--warn-text)}
+  .notice:empty{display:none}
+  .hidden{display:none!important}
+  .progress{height:10px;background:#e6ebf5;border-radius:999px;overflow:hidden;margin:10px 0 18px}
+  .progress > div{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:999px;transition:width .25s ease}
+  .chip{display:inline-block;padding:3px 10px;border-radius:999px;background:#eaf0ff;color:var(--primary-dark);font-size:.8rem;font-weight:700;letter-spacing:.02em}
+  .question{font-size:1.18rem;font-weight:700;margin:12px 0 16px}
+  .options{display:grid;gap:10px}
+  .option{text-align:left;width:100%;padding:15px 16px;border:1.5px solid var(--border);border-radius:14px;background:#fff;font:inherit;cursor:pointer;transition:transform .12s ease,border-color .12s ease,background .12s ease}
+  .option:hover{border-color:var(--primary);background:#f5f8ff;transform:translateY(-1px)}
+  .option.selected{border-color:var(--primary);background:#eef3ff}
+  .option.correct{border-color:var(--ok);background:var(--ok-bg)}
+  .option.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .option:disabled{cursor:default;opacity:1}
+  .feedback{border-radius:12px;padding:14px;margin-top:16px}
+  .feedback.ok{background:var(--ok-bg);color:#0d5c2e}
+  .feedback.bad{background:var(--bad-bg);color:#7a1a12}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{text-align:left;padding:9px;border-bottom:1px solid var(--border)}
+  .review-item{border-top:1px solid var(--border);padding:14px 0}
+  dialog{border:none;border-radius:18px;padding:0;max-width:min(860px,94vw);width:860px;box-shadow:var(--shadow)}
+  dialog::backdrop{background:rgba(15,23,42,.55)}
+  .modal-body{padding:22px;max-height:88vh;overflow:auto}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:12px;overflow:auto;font-size:.84rem}
+  .errors{color:var(--bad);white-space:pre-wrap}
+  .success{color:var(--ok);font-weight:650}
+  .check{display:flex;gap:9px;align-items:center;font-weight:600;margin-top:8px}
+  .check input{width:18px;height:18px}
+  @media (max-width:560px){.card{padding:16px}.actions .btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <span class="badge">Grado Superior · DAW</span>
+    <h1>Tests DAW de Andrea</h1>
+    <p class="subtitle">Mi aplicación para practicar exámenes tipo test de Desarrollo de Aplicaciones Web.</p>
+    <div class="subjects" aria-hidden="true">
+      <span>Entorno cliente</span><span>Entorno servidor</span>
+      <span>Despliegue</span><span>Diseño de interfaces</span>
+    </div>
+  </header>
+
+  <!-- ===== Pantalla de configuración ===== -->
+  <section id="setupSection" class="card" aria-labelledby="setupTitle">
+    <h2 id="setupTitle">Configura tu test</h2>
+
+    <div id="bankStats" class="stats" aria-live="polite"></div>
+
+    <div class="grid">
+      <div>
+        <label for="subjectSelect">Asignatura</label>
+        <select id="subjectSelect">
+          <option value="TODAS">Todas las asignaturas</option>
+          <option>DESARROLLO WEB ENTORNO CLIENTE</option>
+          <option>DESARROLLO WEB ENTORNO SERVIDOR</option>
+          <option>DESPLIEGUE DE APLICACIONES WEB</option>
+          <option>DISEÑO DE INTERFACES WEB</option>
+        </select>
+      </div>
+      <div>
+        <label for="modeSelect">Modo</label>
+        <select id="modeSelect">
+          <option value="normal">Test normal</option>
+          <option value="failed">Repaso de preguntas falladas</option>
+        </select>
+      </div>
+      <div>
+        <label for="feedbackSelect">Corrección</label>
+        <select id="feedbackSelect">
+          <option value="immediate">Inmediata, al responder</option>
+          <option value="final">Al finalizar el test</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <label id="countLabel">Número de preguntas</label>
+      <div class="segmented" role="group" aria-labelledby="countLabel" id="countGroup">
+        <button type="button" data-count="10" aria-pressed="true">10</button>
+        <button type="button" data-count="20" aria-pressed="false">20</button>
+        <button type="button" data-count="30" aria-pressed="false">30</button>
+        <button type="button" data-count="40" aria-pressed="false">40</button>
+      </div>
+      <label class="check"><input type="checkbox" id="shuffleCheck" checked> Mezclar preguntas y opciones</label>
+    </div>
+
+    <div id="availability" class="notice" role="status"></div>
+
+    <div class="actions">
+      <button class="btn primary" id="startBtn" type="button">Empezar test</button>
+      <button class="btn" id="openJsonBtn" type="button">Añadir preguntas (JSON)</button>
+      <button class="btn" id="exportBtn" type="button">Exportar banco JSON</button>
+    </div>
+  </section>
+
+  <!-- ===== Pantalla de examen ===== -->
+  <section id="quizSection" class="card hidden" aria-labelledby="quizTitle">
+    <h2 id="quizTitle" class="hidden">Test en curso</h2>
+    <div class="muted" id="progressText"></div>
+    <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+    <span class="chip" id="questionSubject"></span>
+    <p class="question" id="questionText"></p>
+    <div class="options" id="optionsContainer"></div>
+    <div id="feedbackBox" class="feedback hidden" role="status"></div>
+    <div class="actions">
+      <button class="btn primary hidden" id="nextBtn" type="button">Siguiente</button>
+      <button class="btn" id="abandonBtn" type="button">Salir del test</button>
+    </div>
+  </section>
+
+  <!-- ===== Pantalla de resultados ===== -->
+  <section id="resultSection" class="card hidden" aria-labelledby="resultTitle">
+    <h2 id="resultTitle">Resultado</h2>
+    <div id="resultSummary"></div>
+    <div id="resultBreakdown"></div>
+    <div id="resultReview"></div>
+    <div class="actions">
+      <button class="btn primary" id="newTestBtn" type="button">Hacer otro test</button>
+      <button class="btn" id="reviewFailedBtn" type="button">Repasar las falladas</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Modal: añadir preguntas en JSON ===== -->
+<dialog id="jsonDialog" aria-labelledby="jsonTitle">
+  <div class="modal-body">
+    <h2 id="jsonTitle">Añadir preguntas (JSON)</h2>
+    <p class="muted">Pega un array de preguntas, un objeto con <code>"preguntas": [...]</code> o una sola pregunta. También puedes subir un archivo <code>.json</code>. Se fusionará con el banco actual evitando duplicados por <code>id</code> o por texto normalizado de la pregunta (sin tildes, mayúsculas ni signos).</p>
+
+    <label for="importText">JSON a importar</label>
+    <textarea id="importText" spellcheck="false" placeholder='[{"id":"cliente-001","asignatura":"DESARROLLO WEB ENTORNO CLIENTE","pregunta":"...","opciones":["...","...","...","..."],"respuestaCorrecta":0,"explicacion":"..."}]'></textarea>
+
+    <div style="margin-top:12px">
+      <label for="fileInput">O sube un archivo .json</label>
+      <input type="file" id="fileInput" accept=".json,application/json">
+    </div>
+
+    <p id="importMessage" role="status"></p>
+    <p id="importErrors" class="errors"></p>
+
+    <div class="actions">
+      <button class="btn primary" id="importBtn" type="button">Validar e importar</button>
+      <button class="btn" id="copyTemplateBtn" type="button">Copiar plantilla</button>
+      <button class="btn" id="exportBtn2" type="button">Exportar banco actualizado</button>
+      <button class="btn danger" id="clearFailedBtn" type="button">Borrar falladas guardadas</button>
+      <button class="btn danger" id="resetBankBtn" type="button">Restablecer preguntas de ejemplo</button>
+      <button class="btn" id="closeJsonBtn" type="button">Cerrar</button>
+    </div>
+
+    <h3>Ejemplo de esquema válido</h3>
+    <pre id="templatePre"></pre>
+    <p class="hint"><code>respuestaCorrecta</code> es el índice de la opción correcta empezando en 0 (0 = primera, 1 = segunda, 2 = tercera, 3 = cuarta). El importador también acepta una letra (<code>"A"</code>–<code>"D"</code>) o el texto exacto de la opción correcta. <code>tema</code> y <code>fuente</code> son opcionales.</p>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+/* ============================================================
+   Tests DAW — aplicación autocontenida (HTML + CSS + JS vanilla)
+   Banco, falladas y progreso se guardan en localStorage.
+   ============================================================ */
+
+const SUBJECTS = [
+  "DESARROLLO WEB ENTORNO CLIENTE",
+  "DESARROLLO WEB ENTORNO SERVIDOR",
+  "DESPLIEGUE DE APLICACIONES WEB",
+  "DISEÑO DE INTERFACES WEB"
+];
+
+const LS_BANK = "daw_portfolio_bank_v1";
+const LS_FAILED = "daw_portfolio_failed_v1"; // { [id]: pregunta } — copia de seguridad de cada fallada
+
+/* Banco de ejemplo de la versión de portfolio (12 preguntas propias).
+   La versión completa de estudio usa un banco privado más amplio. */
+const BANCO_INICIAL = [{"id":"demo-cliente-01","asignatura":"DESARROLLO WEB ENTORNO CLIENTE","pregunta":"¿Qué método selecciona un elemento por su id en JavaScript?","opciones":["getElementById()","getElement()","selectId()","findById()"],"respuestaCorrecta":0,"explicacion":"getElementById() busca en el DOM el elemento cuyo atributo id coincide.","fuente":"pregunta de ejemplo"},{"id":"demo-cliente-02","asignatura":"DESARROLLO WEB ENTORNO CLIENTE","pregunta":"¿Qué palabra clave declara una variable que no se puede reasignar?","opciones":["var","let","const","static"],"respuestaCorrecta":2,"explicacion":"const crea una constante: su referencia no se puede reasignar.","fuente":"pregunta de ejemplo"},{"id":"demo-cliente-03","asignatura":"DESARROLLO WEB ENTORNO CLIENTE","pregunta":"¿Qué evento ocurre cuando se pulsa un botón?","opciones":["hover","click","submit","load"],"respuestaCorrecta":1,"explicacion":"El evento click se dispara al pulsar y soltar sobre el elemento.","fuente":"pregunta de ejemplo"},{"id":"demo-servidor-01","asignatura":"DESARROLLO WEB ENTORNO SERVIDOR","pregunta":"¿Qué método HTTP se usa habitualmente para enviar un formulario?","opciones":["GET","POST","HEAD","TRACE"],"respuestaCorrecta":1,"explicacion":"POST envía los datos en el cuerpo de la petición.","fuente":"pregunta de ejemplo"},{"id":"demo-servidor-02","asignatura":"DESARROLLO WEB ENTORNO SERVIDOR","pregunta":"En PHP, ¿con qué símbolo empiezan las variables?","opciones":["#","@","$","%"],"respuestaCorrecta":2,"explicacion":"En PHP todas las variables empiezan por $, por ejemplo $nombre.","fuente":"pregunta de ejemplo"},{"id":"demo-servidor-03","asignatura":"DESARROLLO WEB ENTORNO SERVIDOR","pregunta":"¿Qué código HTTP significa «no encontrado»?","opciones":["200","301","404","500"],"respuestaCorrecta":2,"explicacion":"404 Not Found indica que el recurso pedido no existe en el servidor.","fuente":"pregunta de ejemplo"},{"id":"demo-despliegue-01","asignatura":"DESPLIEGUE DE APLICACIONES WEB","pregunta":"¿Qué servidor de aplicaciones Java es muy usado para desplegar servlets?","opciones":["Apache Tomcat","Nginx","Postfix","BIND"],"respuestaCorrecta":0,"explicacion":"Tomcat es un contenedor de servlets muy usado en despliegues Java.","fuente":"pregunta de ejemplo"},{"id":"demo-despliegue-02","asignatura":"DESPLIEGUE DE APLICACIONES WEB","pregunta":"¿Qué protocolo cifra la comunicación web?","opciones":["FTP","HTTPS","SMTP","DNS"],"respuestaCorrecta":1,"explicacion":"HTTPS es HTTP sobre TLS, que cifra la comunicación.","fuente":"pregunta de ejemplo"},{"id":"demo-despliegue-03","asignatura":"DESPLIEGUE DE APLICACIONES WEB","pregunta":"¿Para qué sirve un archivo .war?","opciones":["Para comprimir imágenes","Para empaquetar una aplicación web Java","Para guardar contraseñas","Para crear copias de seguridad"],"respuestaCorrecta":1,"explicacion":"Un .war empaqueta una aplicación web Java lista para desplegar.","fuente":"pregunta de ejemplo"},{"id":"demo-interfaces-01","asignatura":"DISEÑO DE INTERFACES WEB","pregunta":"¿Qué propiedad CSS cambia el color del texto?","opciones":["background","font-color","color","text-style"],"respuestaCorrecta":2,"explicacion":"La propiedad color define el color del texto.","fuente":"pregunta de ejemplo"},{"id":"demo-interfaces-02","asignatura":"DISEÑO DE INTERFACES WEB","pregunta":"¿Qué selector CSS apunta a una clase llamada aviso?","opciones":["#aviso",".aviso",":aviso","aviso"],"respuestaCorrecta":1,"explicacion":"El punto delante del nombre indica selector de clase.","fuente":"pregunta de ejemplo"},{"id":"demo-interfaces-03","asignatura":"DISEÑO DE INTERFACES WEB","pregunta":"¿Qué atributo mejora la accesibilidad de una imagen?","opciones":["title","alt","src","href"],"respuestaCorrecta":1,"explicacion":"El texto alternativo alt lo leen los lectores de pantalla.","fuente":"pregunta de ejemplo"}];
+const TEMPLATE = [{
+  id: "cliente-001",
+  asignatura: "DESARROLLO WEB ENTORNO CLIENTE",
+  tema: "DOM",
+  pregunta: "Texto de la pregunta tal como aparece en la captura",
+  opciones: ["Opción A", "Opción B", "Opción C", "Opción D"],
+  respuestaCorrecta: 0,
+  explicacion: "Por qué esa opción es la correcta (si se ve en la captura).",
+  fuente: "captura_01.png"
+}];
+
+/* ---------- Utilidades ---------- */
+const $ = (id) => document.getElementById(id);
+
+/** Normaliza texto para detectar duplicados: minúsculas, sin tildes ni signos. */
+function normalizeText(text){
+  return String(text ?? "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
+function hashText(text){
+  let h = 0; const s = normalizeText(text);
+  for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+  return Math.abs(h).toString(36);
+}
+function shuffle(arr){
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function loadJSON(key, fallback){
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch { return fallback; }
+}
+function saveJSON(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+
+/* ---------- Estado ---------- */
+let bank = loadJSON(LS_BANK, null);
+if (!Array.isArray(bank) || bank.length === 0) bank = structuredClone(BANCO_INICIAL);
+let failed = loadJSON(LS_FAILED, {}); // id -> pregunta
+if (!failed || typeof failed !== "object" || Array.isArray(failed)) failed = {};
+let selectedCount = 10;
+let test = null; // {questions, index, answers, mode, feedback, applied}
+
+/* ---------- Validación y normalización de preguntas ---------- */
+function canonicalSubject(value){
+  const n = normalizeText(value);
+  return SUBJECTS.find(s => normalizeText(s) === n)
+      || SUBJECTS.find(s => normalizeText(s).includes(n) && n.length > 5)
+      || null;
+}
+function normalizeQuestion(raw, index, errors){
+  const where = `Pregunta ${index + 1}`;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)){ errors.push(`${where}: no es un objeto.`); return null; }
+  const pregunta = String(raw.pregunta ?? raw.question ?? "").trim();
+  const opcionesRaw = raw.opciones ?? raw.options ?? raw.respuestas;
+  const asignatura = canonicalSubject(raw.asignatura ?? raw.subject ?? "");
+  if (!pregunta){ errors.push(`${where}: falta el texto de la pregunta.`); return null; }
+  if (!asignatura){ errors.push(`${where}: asignatura no válida. Debe ser una de: ${SUBJECTS.join(" | ")}.`); return null; }
+  if (!Array.isArray(opcionesRaw) || opcionesRaw.length < 2){ errors.push(`${where}: "opciones" debe ser un array con al menos 2 opciones (lo normal en DAW: 4).`); return null; }
+  const opciones = opcionesRaw.map(o => String(o).trim());
+  if (opciones.some(o => !o)){ errors.push(`${where}: hay opciones vacías.`); return null; }
+
+  let respuestaCorrecta = raw.respuestaCorrecta ?? raw.correcta ?? raw.answer;
+  if (typeof respuestaCorrecta === "string"){
+    const letter = respuestaCorrecta.trim().toUpperCase();
+    if (/^[A-F]$/.test(letter)) respuestaCorrecta = letter.charCodeAt(0) - 65;
+    else respuestaCorrecta = opciones.findIndex(o => normalizeText(o) === normalizeText(respuestaCorrecta));
+  }
+  respuestaCorrecta = Number(respuestaCorrecta);
+  if (!Number.isInteger(respuestaCorrecta) || respuestaCorrecta < 0 || respuestaCorrecta >= opciones.length){
+    errors.push(`${where}: "respuestaCorrecta" debe ser un índice entre 0 y ${opciones.length - 1}, una letra A–D o el texto exacto de la opción correcta.`);
+    return null;
+  }
+  const id = String(raw.id ?? "").trim() || `q-${hashText(pregunta)}`;
+  return {
+    id, asignatura, pregunta, opciones, respuestaCorrecta,
+    explicacion: String(raw.explicacion ?? raw.explanation ?? "").trim(),
+    tema: String(raw.tema ?? "").trim(),
+    fuente: String(raw.fuente ?? "").trim()
+  };
+}
+
+/** Fusiona preguntas nuevas en el banco evitando duplicados.
+    Si el duplicado nuevo trae explicación y el guardado no, se enriquece. */
+function mergeQuestions(incoming){
+  const byId = new Map(bank.map(q => [q.id, q]));
+  const byText = new Map(bank.map(q => [normalizeText(q.pregunta), q]));
+  let added = 0, duplicates = 0, enriched = 0;
+  for (const q of incoming){
+    const existing = byId.get(q.id) || byText.get(normalizeText(q.pregunta));
+    if (existing){
+      duplicates++;
+      if (!existing.explicacion && q.explicacion){ existing.explicacion = q.explicacion; enriched++; }
+      continue;
+    }
+    bank.push(q); byId.set(q.id, q); byText.set(normalizeText(q.pregunta), q); added++;
+  }
+  saveJSON(LS_BANK, bank);
+  return {added, duplicates, enriched};
+}
+
+/* ---------- Estadísticas y disponibilidad ---------- */
+function currentPool(){
+  const subject = $("subjectSelect").value;
+  const mode = $("modeSelect").value;
+  let pool = bank.filter(q => subject === "TODAS" || q.asignatura === subject);
+  if (mode === "failed"){
+    const inBank = new Set(pool.map(q => q.id));
+    pool = pool.filter(q => failed[q.id]);
+    // Incluye falladas cuya pregunta ya no esté en el banco (copia guardada).
+    for (const q of Object.values(failed)){
+      if (!inBank.has(q.id) && (subject === "TODAS" || q.asignatura === subject)) pool.push(q);
+    }
+  }
+  return pool;
+}
+function renderStats(){
+  const failedCount = Object.keys(failed).length;
+  const cards = [
+    [bank.length, "preguntas en el banco"],
+    [failedCount, "falladas por repasar"],
+    ...SUBJECTS.map(s => [bank.filter(q => q.asignatura === s).length, s.toLowerCase()])
+  ];
+  $("bankStats").replaceChildren(...cards.map(([num, label]) => {
+    const div = document.createElement("div"); div.className = "stat";
+    const strong = document.createElement("strong"); strong.textContent = num;
+    const span = document.createElement("span"); span.textContent = label;
+    div.append(strong, span); return div;
+  }));
+}
+function renderAvailability(){
+  const pool = currentPool();
+  const box = $("availability");
+  const startBtn = $("startBtn");
+  if (pool.length === 0){
+    box.textContent = $("modeSelect").value === "failed"
+      ? "No tienes preguntas falladas en esta selección. Haz primero un test normal."
+      : "No hay preguntas en esta selección. Añade preguntas en JSON para empezar.";
+    startBtn.disabled = true; startBtn.textContent = "Empezar test";
+    return;
+  }
+  const usable = Math.min(selectedCount, pool.length);
+  box.textContent = pool.length < selectedCount
+    ? `Solo hay ${pool.length} pregunta(s) disponibles en esta selección, así que el test será de ${usable}.`
+    : `Hay ${pool.length} pregunta(s) disponibles en esta selección.`;
+  startBtn.disabled = false;
+  startBtn.textContent = `Empezar test de ${usable} pregunta${usable === 1 ? "" : "s"}`;
+}
+function refreshSetup(){ renderStats(); renderAvailability(); }
+
+/* ---------- Flujo del examen ---------- */
+function show(sectionId){
+  for (const id of ["setupSection","quizSection","resultSection"])
+    $(id).classList.toggle("hidden", id !== sectionId);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function startTest(){
+  const pool = currentPool();
+  if (!pool.length) return;
+  const doShuffle = $("shuffleCheck").checked;
+  let questions = (doShuffle ? shuffle(pool) : [...pool]).slice(0, selectedCount);
+  // Se mezclan también las opciones, recalculando el índice correcto.
+  questions = questions.map(q => {
+    if (!doShuffle) return {...q};
+    const order = shuffle(q.opciones.map((_, i) => i));
+    return {...q, opciones: order.map(i => q.opciones[i]),
+            respuestaCorrecta: order.indexOf(q.respuestaCorrecta)};
+  });
+  test = {questions, index:0, answers:[], mode:$("modeSelect").value,
+          feedback:$("feedbackSelect").value, applied:false, pending:null};
+  show("quizSection");
+  renderQuestion();
+}
+function renderQuestion(){
+  const q = test.questions[test.index];
+  test.pending = null;
+  $("progressText").textContent = `Pregunta ${test.index + 1} de ${test.questions.length}`;
+  $("progressBar").style.width = `${(test.index / test.questions.length) * 100}%`;
+  $("questionSubject").textContent = q.tema ? `${q.asignatura} · ${q.tema}` : q.asignatura;
+  $("questionText").textContent = q.pregunta;
+  $("feedbackBox").className = "feedback hidden";
+  $("feedbackBox").textContent = "";
+  $("nextBtn").classList.add("hidden");
+  $("nextBtn").textContent = test.index === test.questions.length - 1 ? "Ver resultado" : "Siguiente";
+
+  const letters = ["A","B","C","D","E","F"];
+  $("optionsContainer").replaceChildren(...q.opciones.map((text, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "option";
+    btn.textContent = `${letters[i]}. ${text}`;
+    btn.addEventListener("click", () => chooseOption(i, btn));
+    return btn;
+  }));
+}
+function applyResultToFailed(question, correct){
+  if (correct) delete failed[question.id];       // superada: sale del repaso
+  else failed[question.id] = question;           // fallada: entra (o se queda) en el repaso
+  saveJSON(LS_FAILED, failed);
+}
+function chooseOption(i, btn){
+  const q = test.questions[test.index];
+  const buttons = [...$("optionsContainer").children];
+
+  if (test.feedback === "final"){
+    test.pending = i;
+    buttons.forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    $("nextBtn").classList.remove("hidden");
+    return;
+  }
+  // Corrección inmediata: se bloquea la pregunta y se explica.
+  if (test.pending !== null) return;
+  test.pending = i;
+  const correct = i === q.respuestaCorrecta;
+  test.answers[test.index] = {question:q, selected:i, correct};
+  applyResultToFailed(q, correct);
+  buttons.forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.respuestaCorrecta) b.classList.add("correct");
+    else if (j === i) b.classList.add("wrong");
+  });
+  const box = $("feedbackBox");
+  box.className = `feedback ${correct ? "ok" : "bad"}`;
+  box.textContent = (correct ? "Correcto. " : `No es esa. La correcta es: ${q.opciones[q.respuestaCorrecta]}. `)
+    + (q.explicacion || "");
+  $("nextBtn").classList.remove("hidden");
+}
+function nextQuestion(){
+  const q = test.questions[test.index];
+  if (test.feedback === "final"){
+    if (test.pending === null) return;
+    test.answers[test.index] = {question:q, selected:test.pending,
+                                correct:test.pending === q.respuestaCorrecta};
+  }
+  if (test.index < test.questions.length - 1){
+    test.index++; renderQuestion();
+  } else {
+    finishTest();
+  }
+}
+function finishTest(){
+  // En modo "al finalizar", las falladas se guardan ahora (una sola vez).
+  if (test.feedback === "final" && !test.applied){
+    test.applied = true;
+    for (const a of test.answers) applyResultToFailed(a.question, a.correct);
+  }
+  const total = test.answers.length;
+  const hits = test.answers.filter(a => a.correct).length;
+  const pct = total ? Math.round((hits / total) * 100) : 0;
+
+  const summary = document.createElement("p");
+  summary.innerHTML = ""; // se rellena con nodos para no inyectar HTML de las preguntas
+  const strong = document.createElement("strong");
+  strong.textContent = `${hits} de ${total} correctas (${pct}%).`;
+  summary.append(strong, document.createTextNode(
+    pct >= 80 ? " Muy buen trabajo." : pct >= 50 ? " Vas por buen camino: repasa las falladas y lo tienes." : " Sin prisa: repasa las falladas una a una y vuelve a intentarlo."));
+  $("resultSummary").replaceChildren(summary);
+
+  // Desglose por asignatura
+  const table = document.createElement("table");
+  const head = document.createElement("tr");
+  for (const t of ["Asignatura","Correctas","Total"]){
+    const th = document.createElement("th"); th.textContent = t; head.append(th);
+  }
+  table.append(head);
+  for (const s of SUBJECTS){
+    const rows = test.answers.filter(a => a.question.asignatura === s);
+    if (!rows.length) continue;
+    const tr = document.createElement("tr");
+    for (const t of [s, String(rows.filter(a => a.correct).length), String(rows.length)]){
+      const td = document.createElement("td"); td.textContent = t; tr.append(td);
+    }
+    table.append(tr);
+  }
+  $("resultBreakdown").replaceChildren(table);
+
+  // Revisión de fallos con respuesta correcta y explicación
+  const wrong = test.answers.filter(a => !a.correct);
+  const review = document.createElement("div");
+  const title = document.createElement("h3");
+  title.textContent = wrong.length ? `Preguntas falladas (${wrong.length}) — guardadas para repasar` : "Sin fallos en este test";
+  review.append(title);
+  for (const a of wrong){
+    const item = document.createElement("div"); item.className = "review-item";
+    const p = document.createElement("p"); p.textContent = a.question.pregunta;
+    const yours = document.createElement("p"); yours.className = "muted";
+    yours.textContent = `Tu respuesta: ${a.question.opciones[a.selected]}`;
+    const right = document.createElement("p");
+    right.textContent = `Correcta: ${a.question.opciones[a.question.respuestaCorrecta]}`
+      + (a.question.explicacion ? ` — ${a.question.explicacion}` : "");
+    item.append(p, yours, right); review.append(item);
+  }
+  $("resultReview").replaceChildren(review);
+  $("reviewFailedBtn").disabled = Object.keys(failed).length === 0;
+  show("resultSection");
+  refreshSetup();
+}
+
+/* ---------- Importar / exportar JSON ---------- */
+function extractList(parsed){
+  if (Array.isArray(parsed)) return parsed;
+  if (parsed && Array.isArray(parsed.preguntas)) return parsed.preguntas;
+  if (parsed && Array.isArray(parsed.questions)) return parsed.questions;
+  if (parsed && typeof parsed === "object") return [parsed];
+  return null;
+}
+function importFromText(text){
+  const msg = $("importMessage"), errBox = $("importErrors");
+  msg.textContent = ""; msg.className = ""; errBox.textContent = "";
+  let parsed;
+  try { parsed = JSON.parse(text); }
+  catch (e){ errBox.textContent = `JSON no válido: ${e.message}. Revisa comas, comillas y corchetes.`; return; }
+  const list = extractList(parsed);
+  if (!list){ errBox.textContent = "El JSON debe ser un array de preguntas, un objeto con \"preguntas\": [...] o una sola pregunta."; return; }
+
+  const errors = [], valid = [];
+  list.forEach((raw, i) => { const q = normalizeQuestion(raw, i, errors); if (q) valid.push(q); });
+  const {added, duplicates, enriched} = mergeQuestions(valid);
+  msg.className = "success";
+  msg.textContent = `Importación terminada: ${added} pregunta(s) nuevas, ${duplicates} duplicada(s) ignorada(s)`
+    + (enriched ? `, ${enriched} enriquecida(s) con explicación` : "")
+    + `. Banco actual: ${bank.length} preguntas.`;
+  if (errors.length) errBox.textContent = "No se importaron estas:\n" + errors.join("\n");
+  refreshSetup();
+}
+function exportBank(){
+  const data = {version:1, exportadoEl:new Date().toISOString(), preguntas:bank};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "banco-preguntas-daw.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---------- Eventos ---------- */
+$("countGroup").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-count]"); if (!btn) return;
+  selectedCount = Number(btn.dataset.count);
+  for (const b of $("countGroup").children) b.setAttribute("aria-pressed", String(b === btn));
+  renderAvailability();
+});
+for (const id of ["subjectSelect","modeSelect"]) $(id).addEventListener("change", renderAvailability);
+$("startBtn").addEventListener("click", startTest);
+$("nextBtn").addEventListener("click", nextQuestion);
+$("abandonBtn").addEventListener("click", () => { test = null; show("setupSection"); refreshSetup(); });
+$("newTestBtn").addEventListener("click", () => { show("setupSection"); refreshSetup(); });
+$("reviewFailedBtn").addEventListener("click", () => {
+  $("modeSelect").value = "failed"; $("subjectSelect").value = "TODAS";
+  show("setupSection"); refreshSetup();
+});
+$("exportBtn").addEventListener("click", exportBank);
+$("exportBtn2").addEventListener("click", exportBank);
+$("openJsonBtn").addEventListener("click", () => $("jsonDialog").showModal());
+$("closeJsonBtn").addEventListener("click", () => $("jsonDialog").close());
+$("importBtn").addEventListener("click", () => importFromText($("importText").value));
+$("fileInput").addEventListener("change", async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  $("importText").value = await file.text();
+  importFromText($("importText").value);
+});
+$("copyTemplateBtn").addEventListener("click", async () => {
+  const text = JSON.stringify(TEMPLATE, null, 2);
+  try { await navigator.clipboard.writeText(text); $("importMessage").textContent = "Plantilla copiada."; }
+  catch { $("importText").value = text; $("importMessage").textContent = "Plantilla pegada en el cuadro de texto."; }
+  $("importMessage").className = "success";
+});
+$("clearFailedBtn").addEventListener("click", () => {
+  if (!confirm("¿Borrar todas las preguntas falladas guardadas?")) return;
+  failed = {}; saveJSON(LS_FAILED, failed); refreshSetup();
+  $("importMessage").textContent = "Falladas borradas."; $("importMessage").className = "success";
+});
+$("resetBankBtn").addEventListener("click", () => {
+  if (!confirm("¿Restablecer las preguntas de ejemplo? Se perderán las preguntas importadas (exporta antes si quieres guardarlas).")) return;
+  bank = structuredClone(BANCO_INICIAL); saveJSON(LS_BANK, bank); refreshSetup();
+  $("importMessage").textContent = "Preguntas de ejemplo restablecidas."; $("importMessage").className = "success";
+});
+
+$("templatePre").textContent = JSON.stringify(TEMPLATE, null, 2);
+refreshSetup();
+</script>
+</body>
+</html>

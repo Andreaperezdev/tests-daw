@@ -1,0 +1,170 @@
+[
+ {
+  "id": "demo-cliente-01",
+  "asignatura": "DESARROLLO WEB ENTORNO CLIENTE",
+  "pregunta": "¿Qué método selecciona un elemento por su id en JavaScript?",
+  "opciones": [
+   "getElementById()",
+   "getElement()",
+   "selectId()",
+   "findById()"
+  ],
+  "respuestaCorrecta": 0,
+  "explicacion": "getElementById() busca en el DOM el elemento cuyo atributo id coincide.",
+  "fuente": "pregunta de ejemplo"
+ },
+ {
+  "id": "demo-cliente-02",
+  "asignatura": "DESARROLLO WEB ENTORNO CLIENTE",
+  "pregunta": "¿Qué palabra clave declara una variable que no se puede reasignar?",
+  "opciones": [
+   "var",
+   "let",
+   "const",
+   "static"
+  ],
+  "respuestaCorrecta": 2,
+  "explicacion": "const crea una constante: su referencia no se puede reasignar.",
+  "fuente": "pregunta de ejemplo"
+ },
+ {
+  "id": "demo-cliente-03",
+  "asignatura": "DESARROLLO WEB ENTORNO CLIENTE",
+  "pregunta": "¿Qué evento ocurre cuando se pulsa un botón?",
+  "opciones": [
+   "hover",
+   "click",
+   "submit",
+   "load"
+  ],
+  "respuestaCorrecta": 1,
+  "explicacion": "El evento click se dispara al pulsar y soltar sobre el elemento.",
+  "fuente": "pregunta de ejemplo"
+ },
+ {
+  "id": "demo-servidor-01",
+  "asignatura": "DESARROLLO WEB ENTORNO SERVIDOR",
+  "pregunta": "¿Qué método HTTP se usa habitualmente para enviar un formulario?",
+  "opciones": [
+   "GET",
+   "POST",
+   "HEAD",
+   "TRACE"
+  ],
+  "respuestaCorrecta": 1,
+  "explicacion": "POST envía los datos en el cuerpo de la petición.",
+  "fuente": "pregunta de ejemplo"
+ },
+ {
+  "id": "demo-servidor-02",
+  "asignatura": "DESARROLLO WEB ENTORNO SERVIDOR",
+  "pregunta": "En PHP, ¿con qué símbolo empiezan las variables?",
+  "opciones": [
+   "#",
+   "@",
+   "$",
+   "%"
+  ],
+  "respuestaCorrecta": 2,
+  "explicacion": "En PHP todas las variables empiezan por $, por ejemplo $nombre.",
+  "fuente": "pregunta de ejemplo"
+ },
+ {
+  "id": "demo-servidor-03",
+  "asignatura": "DESARROLLO WEB ENTORNO SERVIDOR",
+  "pregunta": "¿Qué código HTTP significa «no encontrado»?",
+  "opciones": [
+   "200",
+   "301",
+   "404",
+   "500"
+  ],
+  "respuestaCorrecta": 2,
+  "explicacion": "404 Not Found indica que el recurso pedido no existe en el servidor.",
+  "fuente": "pregunta de ejemplo"
+ },
+ {
+  "id": "demo-despliegue-01",
+  "asignatura": "DESPLIEGUE DE APLICACIONES WEB",
+  "pregunta": "¿Qué servidor de aplicaciones Java es muy usado para desplegar servlets?",
+  "opciones": [
+   "Apache Tomcat",
+   "Nginx",
+   "Postfix",
+   "BIND"
+  ],
+  "respuestaCorrecta": 0,
+  "explicacion": "Tomcat es un contenedor de servlets muy usado en despliegues Java.",
+  "fuente": "pregunta de ejemplo"
+ },
+ {
+  "id": "demo-despliegue-02",
+  "asignatura": "DESPLIEGUE DE APLICACIONES WEB",
+  "pregunta": "¿Qué protocolo cifra la comunicación web?",
+  "opciones": [
+   "FTP",
+   "HTTPS",
+   "SMTP",
+   "DNS"
+  ],
+  "respuestaCorrecta": 1,
+  "explicacion": "HTTPS es HTTP sobre TLS, que cifra la comunicación.",
+  "fuente": "pregunta de ejemplo"
+ },
+ {
+  "id": "demo-despliegue-03",
+  "asignatura": "DESPLIEGUE DE APLICACIONES WEB",
+  "pregunta": "¿Para qué sirve un archivo .war?",
+  "opciones": [
+   "Para comprimir imágenes",
+   "Para empaquetar una aplicación web Java",
+   "Para guardar contraseñas",
+   "Para crear copias de seguridad"
+  ],
+  "respuestaCorrecta": 1,
+  "explicacion": "Un .war empaqueta una aplicación web Java lista para desplegar.",
+  "fuente": "pregunta de ejemplo"
+ },
+ {
+  "id": "demo-interfaces-01",
+  "asignatura": "DISEÑO DE INTERFACES WEB",
+  "pregunta": "¿Qué propiedad CSS cambia el color del texto?",
+  "opciones": [
+   "background",
+   "font-color",
+   "color",
+   "text-style"
+  ],
+  "respuestaCorrecta": 2,
+  "explicacion": "La propiedad color define el color del texto.",
+  "fuente": "pregunta de ejemplo"
+ },
+ {
+  "id": "demo-interfaces-02",
+  "asignatura": "DISEÑO DE INTERFACES WEB",
+  "pregunta": "¿Qué selector CSS apunta a una clase llamada aviso?",
+  "opciones": [
+   "#aviso",
+   ".aviso",
+   ":aviso",
+   "aviso"
+  ],
+  "respuestaCorrecta": 1,
+  "explicacion": "El punto delante del nombre indica selector de clase.",
+  "fuente": "pregunta de ejemplo"
+ },
+ {
+  "id": "demo-interfaces-03",
+  "asignatura": "DISEÑO DE INTERFACES WEB",
+  "pregunta": "¿Qué atributo mejora la accesibilidad de una imagen?",
+  "opciones": [
+   "title",
+   "alt",
+   "src",
+   "href"
+  ],
+  "respuestaCorrecta": 1,
+  "explicacion": "El texto alternativo alt lo leen los lectores de pantalla.",
+  "fuente": "pregunta de ejemplo"
+ }
+]
